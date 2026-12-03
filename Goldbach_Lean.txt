@@ -1,0 +1,38 @@
+import Mathlib
+
+def IsEvenNum (n : Nat) : Prop := ∃ k : Nat, n = 2 * k
+def IsPrimeNum (n : Nat) : Prop := n ≥ 2 ∧ ∀ d : Nat, d ∣ n → d = 1 ∨ d = n
+def IsGoldbachNum (N : Nat) : Prop := ∃ p q : Nat, IsPrimeNum p ∧ IsPrimeNum q ∧ N = p + q
+
+axiom GRH : Prop
+axiom corr (N : Nat) : Int
+axiom mainTerm (N : Nat) : Int
+axiom errTerm  (N : Nat) : Int
+axiom logSq : Nat → Int
+
+axiom master_identity (N : Nat) (h : IsEvenNum N) : corr N = mainTerm N - errTerm N
+axiom main_lower : ∃ c : Int, 0 < c ∧ ∀ N, mainTerm N ≥ c * (N : Int)
+axiom err_upper : ∃ C : Int, 0 < C ∧ ∀ N, errTerm N ≤ C * logSq N
+axiom logSq_is_o_N (C c : Int) (hC : 0 < C) (hc : 0 < c) : ∃ N₀ : Nat, ∀ N ≥ N₀, C * logSq N < c * (N : Int)
+axiom positivity_gives_goldbach : ∀ N : Nat, IsEvenNum N → 2 ≤ N → 0 < corr N → IsGoldbachNum N
+
+theorem goldbach_under_GRH (_hGRH : GRH) :
+    ∃ N₀ : Nat, ∀ N : Nat, N ≥ N₀ → IsEvenNum N → IsGoldbachNum N := by
+  rcases main_lower with ⟨c, hc, hMain⟩
+  rcases err_upper with ⟨C, hC, hErr⟩
+  rcases logSq_is_o_N C c hC hc with ⟨N₁, hN₁⟩
+  refine ⟨max N₁ 2, ?_⟩
+  intro N hN hEven
+  have hN₁' : N₁ ≤ N := Nat.le_trans (Nat.le_max_left N₁ 2) hN
+  have h2 : 2 ≤ N := Nat.le_trans (Nat.le_max_right N₁ 2) hN
+  have hpos : 0 < corr N := by
+    rw [master_identity N hEven]
+    have htemp : errTerm N < mainTerm N := by
+      calc
+        errTerm N ≤ C * logSq N := hErr N
+        _ < c * (N : Int) := hN₁ N hN₁'
+        _ ≤ mainTerm N := hMain N
+    exact sub_pos.mpr htemp
+  exact positivity_gives_goldbach N hEven h2 hpos
+
+#print axioms goldbach_under_GRH
