@@ -8,9 +8,8 @@ of one representation is proved. The argument uses only GRH and the operator est
 
 Our Lean formalization and SageMath verification scripts are available here.
 
-The sophisticated Li-Liu framework is in:  
+The sophisticated Li-Liu framework is in:     Li_Liu_Goldbach.pdf
 JIAMIN LI & JIANYA LIU "CONDITIONAL PROOF OF THE GOLDBACH CONJECTURE" 
-Li_Liu_Goldbach.pdf
 
 An attempt to prove Goldbach conjecture based on Jianya Liu and Jiamin Li's paper is also available at:
 https://github.com/AndrewHoSMU/Goldbach
