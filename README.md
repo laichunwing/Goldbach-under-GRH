@@ -12,4 +12,6 @@ dominates the error for all large even N, and the weighted Goldbach
 correlation is positive. No asymptotic formula is proved; only existence
 of one representation is proved. The argument uses only GRH and the
 operator estimates already contained in the Li–Liu preprint.
-The Lean formalization and SageMath verification scripts are available.
+Our Lean formalization and SageMath verification scripts are available here.
+An attempt to prove Goldbach conjecture based on Jianya Liu and Jiamin Li's paper is also available at:
+https://github.com/AndrewHoSMU/Goldbach
